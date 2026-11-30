@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E-book gratuito: Beleza inteligente | Pure Glow</title>
+  <meta name="description" content="Aprenda a montar sua rotina de beleza com produtos certos e sem gastar muito. Baixe grátis o e-book da Pure Glow.">
+  <meta name="theme-color" content="#F5DDE3">
+
+  <!-- Google Fonts: Playfair Display (títulos) e Montserrat (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Link para pular direto ao formulário (acessibilidade para teclado) -->
+  <a class="pular-link" href="#formulario">Ir para o formulário</a>
+
+  <!-- 1. CABEÇALHO COM O LOGO -->
+  <header class="cabecalho">
+    <div class="container">
+      <img class="logo" src="logo principal.png" alt="Pure Glow" width="1197" height="620">
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 2. SEÇÃO PRINCIPAL (HERO): texto à esquerda, formulário à direita -->
+    <section class="hero" aria-labelledby="titulo-principal">
+      <div class="container hero-grade">
+
+        <div class="hero-texto">
+          <span class="selo">E-book gratuito</span>
+
+          <h1 id="titulo-principal">
+            Beleza inteligente: <span class="destaque">gaste pouco, brilhe muito</span>
+          </h1>
+
+          <p class="subtitulo">
+            Aprenda a montar sua rotina de beleza com produtos certos e sem gastar muito.
+          </p>
+
+          <!-- Os 3 benefícios do e-book -->
+          <ul class="beneficios">
+            <li>
+              <span class="check" aria-hidden="true"></span>
+              Entender as necessidades da sua pele
+            </li>
+            <li>
+              <span class="check" aria-hidden="true"></span>
+              Usar produtos que servem para mais de uma função
+            </li>
+            <li>
+              <span class="check" aria-hidden="true"></span>
+              Comprar com consciência e economizar
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card do formulário -->
+        <div class="card-form" id="formulario">
+
+          <!-- Estado 1: formulário (some após o envio) -->
+          <form id="form-lead" novalidate>
+            <h2 class="form-titulo">Receba o seu e-book agora</h2>
+            <p class="form-ajuda">Preencha o seu nome e pelo menos o e-mail <strong>ou</strong> o WhatsApp.</p>
+
+            <div class="campo">
+              <label for="nome">Nome</label>
+              <input type="text" id="nome" name="nome" autocomplete="given-name" placeholder="Como podemos te chamar?">
+            </div>
+
+            <div class="campo">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="voce@email.com">
+            </div>
+
+            <div class="campo">
+              <label for="whatsapp">WhatsApp</label>
+              <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel-national" inputmode="numeric" placeholder="(00) 00000-0000" maxlength="15">
+            </div>
+
+            <!-- HONEYPOT: campo armadilha escondido via CSS (fora da tela).
+                 Pessoas não veem; robôs costumam preencher. -->
+            <div class="campo-armadilha" aria-hidden="true">
+              <label for="site-extra">Não preencha este campo</label>
+              <input type="text" id="site-extra" name="site-extra" tabindex="-1" autocomplete="off">
+            </div>
+
+            <!-- CAPTCHA de soma simples (números sorteados no script.js) -->
+            <div class="campo">
+              <label for="captcha">Quanto é <strong id="captcha-pergunta">… + …</strong>?</label>
+              <input type="text" id="captcha" name="captcha" inputmode="numeric" autocomplete="off" placeholder="Digite o resultado">
+            </div>
+
+            <!-- Checkbox obrigatório de consentimento -->
+            <div class="campo-check">
+              <input type="checkbox" id="aceite" name="aceite">
+              <label for="aceite">
+                Aceito receber conteúdos da Pure Glow e concordo com a
+                <a href="politica-de-privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.
+              </label>
+            </div>
+
+            <!-- Mensagens de erro (acima do botão) -->
+            <div id="erros" class="erros" role="alert" aria-live="assertive" hidden></div>
+
+            <button type="submit" class="botao" id="botao-enviar">Quero meu e-book grátis</button>
+          </form>
+
+          <!-- Estado 2: sucesso (aparece após o envio) -->
+          <div id="sucesso" class="sucesso" tabindex="-1" hidden>
+            <div class="sucesso-icone" aria-hidden="true"></div>
+            <h2 class="form-titulo">Tudo certo!</h2>
+            <p>Seu e-book está pronto. Clique no botão abaixo para baixar e começar a montar a sua rotina.</p>
+            <a class="botao" href="ebook.pdf" download>Baixar e-book (PDF)</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. O QUE VOCÊ VAI ENCONTRAR: 3 cards numerados -->
+    <section class="conteudo" aria-labelledby="titulo-conteudo">
+      <div class="container">
+        <h2 id="titulo-conteudo" class="secao-titulo">O que você vai encontrar</h2>
+
+        <ol class="cards">
+          <li class="card">
+            <span class="numero" aria-hidden="true">1</span>
+            <h3>Conheça a sua pele</h3>
+            <p>Descubra se ela é oleosa, seca ou mista e pare de gastar com o que não serve para você.</p>
+          </li>
+          <li class="card">
+            <span class="numero" aria-hidden="true">2</span>
+            <h3>Produtos que fazem mais de uma coisa</h3>
+            <p>Monte um cuidado básico em três passos e use itens multifuncionais para economizar dinheiro, espaço e tempo.</p>
+          </li>
+          <li class="card">
+            <span class="numero" aria-hidden="true">3</span>
+            <h3>Compre com consciência</h3>
+            <p>Aprenda a fazer listas curtas, comparar preços e organizar a rotina de manhã e de noite, com um checklist para acompanhar.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. SOBRE A PURE GLOW -->
+    <section class="sobre" aria-labelledby="titulo-sobre">
+      <div class="container sobre-conteudo">
+        <h2 id="titulo-sobre" class="secao-titulo">Sobre a Pure Glow</h2>
+        <p>
+          A Pure Glow, de Itapeva - SP, acredita que beleza boa pode ser acessível. Unimos maquiagem
+          (linha Glow Makeup) e cuidados com a pele (linha Pure Skin) para valorizar o que você tem
+          de único, com preços que cabem no seu bolso.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 5. RODAPÉ -->
+  <footer class="rodape">
+    <div class="container rodape-grade">
+      <p class="rodape-copy">
+        &copy; <span id="ano">2026</span> Pure Glow. Todos os direitos reservados.<br>
+        <a href="politica-de-privacidade.html">Política de privacidade</a>
+      </p>
+
+      <ul class="contatos">
+        <li><a href="https://wa.me/5515999990000" target="_blank" rel="noopener">WhatsApp: (15) 99999-0000</a></li>
+        <li><a href="https://instagram.com/pureglow.oficial" target="_blank" rel="noopener">Instagram: @pureglow.oficial</a></li>
+        <li><a href="https://www.pureglow.com.br" target="_blank" rel="noopener">Site: www.pureglow.com.br</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
